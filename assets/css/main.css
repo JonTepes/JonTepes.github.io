@@ -3246,3 +3246,12 @@ input, select, textarea {
 		p.tools .t-io   { background: #f1eafb; border-color: #c9b2ec; color: #6941a6; }
 		p.tools .t-sw   { background: #fdebee; border-color: #f0b3bd; color: #a8324a; }
 
+/* White-background diagrams without dark hover overlay */
+	.image.no-overlay:before {
+		display: none;
+	}
+
+	.image.no-overlay img {
+		border: 1px solid #e5e5e5;
+	}
+
