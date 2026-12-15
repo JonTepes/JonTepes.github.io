@@ -6,7 +6,7 @@
 -->
 <html lang="en">
 	<head>
-		<title>Jon Tepeš - Remote control of a TM5-900 cobot</title>
+		<title>Jon Tepeš - Remote control of an industrial robot</title>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="stylesheet" href="assets/css/main.css?v=6" />
@@ -33,35 +33,36 @@
 			<div id="main">
 					<section>
 						<header class="major">
-							<h2>Remote control of an industrial cobot TM5-900 (Master's thesis, in progress)</h2>
+							<h2>Remote control of an industrial robot</h2>
 						</header>
 
 						<ul class="actions">
 							<li><a href="index-en.html" class="button small icon solid fa-arrow-left">Back to projects</a></li>
 						</ul>
 
-						<p>For my Master's thesis at the Faculty of Organizational Sciences (University of Maribor), I am building a safe remote-control setup for the lab's <strong>Techman TM5-900</strong> collaborative robot with a <strong>Schunk EGH-80</strong> gripper. I first developed and tested the stack at home against a ROS 2 digital twin, and in December 2026 connected and ran it on the real arm in the lab.</p>
+						<p>An ongoing Master's thesis project at the Faculty of Organizational Sciences (University of Maribor). The goal is safe remote control of the lab's Techman TM5-900 robot and Schunk EGH-80 gripper through a web interface, using a ROS 2 digital twin for testing at home.</p>
 
-						<h3>Digital twin in simulation</h3>
+						<h3>Digital twin</h3>
 						<video controls autoplay loop muted playsinline poster="images/fulls/tm5-teleop/twin.jpg" style="width: 100%; border-radius: 0.35em; display: block; margin-bottom: 0.6em;">
 							<source src="images/fulls/tm5-teleop/twin.mp4" type="video/mp4" />
 						</video>
-						<p style="font-size: 0.9em; color: #888; margin-bottom: 2em;">3D view of the simulated TM5-900 arm in RViz: the green box shows the workspace boundary and the axes mark the current tool pose.</p>
+						<p style="font-size: 0.9em; color: #888; margin-bottom: 2em;">Simulated TM5-900 arm in RViz with the workspace boundary.</p>
 
-						<h3>What is built and tested</h3>
+						<h3>How it works</h3>
 						<ul>
-							<li><strong>Real-robot bring-up:</strong> configured the wired network to the TM5-900 controller (TMflow 1.82), set up the Ethernet Slave data table and a <code>Listen</code> project that also triggers the Schunk gripper. Remote motion in all directions and opening/closing the gripper from the web page work on the real arm.</li>
-							<li><strong>Safety core:</strong> a dedicated ROS 2 safety layer enforces speed and acceleration limits, slows the tool smoothly to a stop at the workspace box walls, and uses a deadman watchdog – closing the browser tab or losing connection stops the arm immediately.</li>
-							<li><strong>Digital twin and web interface:</strong> a local simulator makes it possible to test safely at home without the lab robot. The web UI runs on desktop and phone (WASD, joystick, <em>hold to move</em> deadman button, STOP, live tool position and latency readout).</li>
-							<li><strong>Findings and next steps:</strong> testing on TMflow 1.82 showed that velocity streaming is not supported on this controller version (only <code>line_blend</code> and PVT commands), and gripper commands pause motion for about 3–4.6 s. The next stages of the thesis add a hardware latency rig, 3D-printed mounts/hardware and imitation learning on the real robot.</li>
-							<li><strong>Tools and my role:</strong> the ROS 2 code and web interface were built with AI tools; I handled the system design, robot and network setup in the lab, and real-hardware testing.</li>
+							<li><strong>Robot and network:</strong> wired connection to the TM5-900 controller (TMflow 1.82) using Ethernet Slave and a Listen project in the lab. Moving the arm in all directions and opening or closing the gripper work from the web interface.</li>
+							<li><strong>Safety and interface:</strong> a safety layer in ROS 2 limits speed, acceleration and the workspace box, and requires holding a button to move – closing the browser tab or losing connection stops the arm.</li>
+							<li><strong>Software:</strong> the ROS 2 code and web interface were written with AI tools; I handled the system setup, robot and network configuration, and lab testing.</li>
 						</ul>
+
+						<h3>Status</h3>
+						<p>In progress. Basic remote control works on the real robot; next steps are latency measurements, 3D-printed hardware additions and imitation learning.</p>
 
 						<h3>Gallery</h3>
 						<div class="box alt projekt-galerija">
 							<div class="row gtr-50 gtr-uniform">
-								<div class="col-12"><a href="images/fulls/tm5-teleop/robot.jpg" class="image fit"><img src="images/fulls/tm5-teleop/robot.jpg" alt="Techman TM5-900 industrial cobot with Schunk gripper in the lab" loading="lazy" /></a></div>
-								<div class="col-6"><a href="images/fulls/tm5-teleop/twin.jpg" class="image fit"><img src="images/fulls/tm5-teleop/twin.jpg" alt="Digital twin in RViz with workspace safety box" loading="lazy" /></a></div>
+								<div class="col-12"><a href="images/fulls/tm5-teleop/robot.jpg" class="image fit"><img src="images/fulls/tm5-teleop/robot.jpg" alt="Techman TM5-900 robot with Schunk gripper in the lab" loading="lazy" /></a></div>
+								<div class="col-6"><a href="images/fulls/tm5-teleop/twin.jpg" class="image fit"><img src="images/fulls/tm5-teleop/twin.jpg" alt="Digital twin in RViz with workspace box" loading="lazy" /></a></div>
 								<div class="col-6"><a href="images/fulls/tm5-teleop/web-ui.png" class="image fit"><img src="images/fulls/tm5-teleop/web-ui.png" alt="Web interface for remote robot control" loading="lazy" /></a></div>
 							</div>
 						</div>

@@ -1,0 +1,109 @@
+<!DOCTYPE HTML>
+<!--
+	Strata by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html lang="en">
+	<head>
+		<title>Jon Tepeš - Rotary phone with local AI</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="stylesheet" href="assets/css/main.css?v=6" />
+		<style>
+			#header h1 a { color: inherit; border-bottom: 0; }
+			#header .sep { display: none; }
+			@media screen and (max-width: 980px) { #header .sep { display: inline; } }
+		</style>
+	</head>
+	<body class="is-preload">
+
+		<!-- Header -->
+			<header id="header">
+				<div class="inner">
+					<a href="index-en.html" class="image avatar"><img src="images/avatar.jpg" alt="Jon Tepeš" /></a>
+					<h1><strong><a href="index-en.html">Jon Tepeš</a></strong></h1><hr style="margin-top: 0.1em;margin-bottom: 0.1em;">
+					<h3>Prototyping<span class="sep"> · </span><br />Embedded systems<span class="sep"> · </span><br />PCB design<span class="sep"> · </span><br />Robotics</h3><hr style="margin-top: 0.1em;margin-bottom: 0.1em;">
+					<p>Master's student<br />University of Maribor<br />Ljubljana, Slovenia</p>
+					<p><a href="projekt-telefon.html">Slovenščina</a></p>
+				</div>
+			</header>
+
+		<!-- Main -->
+			<div id="main">
+					<section>
+						<header class="major">
+							<h2>Rotary phone with local AI</h2>
+						</header>
+
+						<ul class="actions">
+							<li><a href="index-en.html" class="button small icon solid fa-arrow-left">Back to projects</a></li>
+						</ul>
+
+						<p>A converted Iskra ATA 12 rotary phone that runs a voice conversation locally without an internet connection. Lifting the handset and dialling a number picks one of ten conversation modes, with everything running on an Arduino UNO Q.</p>
+
+						<h3>How it works</h3>
+						<ul>
+							<li><strong>Hardware:</strong> the original rotary dial, hook switch, and handset microphone and earpiece are wired to an Arduino UNO Q. A laser-cut hand pad adds a pulse sensor, a galvanic skin response (GSR) sensor and LEDs.</li>
+							<li><strong>Offline pipeline:</strong> voice detection, speech-to-text (Whisper), a small language model (Qwen 2.5 0.5B in llama.cpp) and text-to-speech (Piper) all run locally on the board.</li>
+							<li><strong>Operation:</strong> each position on the dial selects a different response style, and the pulse and GSR readings feed into the replies. The software was written with AI tools.</li>
+						</ul>
+
+						<h3>About the project</h3>
+						<p>Built in two days by a team of five at RogKreaton 2026 in Center Rog, Ljubljana. The team worked together on the concept, booth and visuals, while I mostly worked on the phone itself.</p>
+
+						<h3>Gallery</h3>
+						<div class="box alt projekt-galerija">
+							<div class="row gtr-50 gtr-uniform">
+								<div class="col-6"><a href="images/fulls/telefon/table.jpg" class="image fit"><img src="images/fulls/telefon/table.jpg" alt="The phone and the laser-cut hand pad at the exhibition" loading="lazy" /></a></div>
+								<div class="col-6"><a href="images/fulls/telefon/booth.jpg" class="image fit"><img src="images/fulls/telefon/booth.jpg" alt="The booth at RogKreaton" loading="lazy" /></a></div>
+								<div class="col-12"><a href="images/fulls/telefon/call-diagram.svg" class="image fit"><img src="images/fulls/telefon/call-diagram.svg" alt="How a call works: from the dial to the answer in the earpiece" loading="lazy" /></a></div>
+							</div>
+						</div>
+
+					</section>
+			</div>
+
+		<!-- Footer -->
+			<footer id="footer">
+				<div class="inner">
+					<ul class="icons">
+						<li><a href="https://github.com/JonTepes" target="_blank" class="icon brands fa-github"><span class="label">Github</span></a></li>
+						<li><a href="https://www.instructables.com/member/tootarU/" target="_blank" class="icon solid fa-wrench"><span class="label">Instructables</span></a></li>
+						<li><a href="mailto:jon@tepes.info" class="icon solid fa-envelope"><span class="label">Email</span></a></li>
+					</ul>
+					<ul class="copyright">
+						<li>&copy; Jon Tepeš</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
+					</ul>
+				</div>
+			</footer>
+
+		<!-- Scripts -->
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/jquery.poptrox.min.js"></script>
+			<script src="assets/js/browser.min.js"></script>
+			<script src="assets/js/breakpoints.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<script src="assets/js/main.js"></script>
+		<script>
+			(function($) {
+				$(function() {
+					$('.projekt-galerija').poptrox({
+						caption: function($a) { return $a.children('img').attr('alt'); },
+						overlayColor: '#2c2c2c',
+						overlayOpacity: 0.85,
+						popupCloserText: '',
+						popupLoaderText: '',
+						selector: 'a.image',
+						usePopupCaption: true,
+						usePopupDefaultStyling: false,
+						usePopupEasyClose: false,
+						usePopupNav: true,
+						windowMargin: 50
+					});
+				});
+			})(jQuery);
+		</script>
+
+	</body>
+</html>

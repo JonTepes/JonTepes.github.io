@@ -1,0 +1,109 @@
+<!DOCTYPE HTML>
+<!--
+	Strata by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html lang="sl">
+	<head>
+		<title>Jon Tepeš - Vrtljivi telefon z lokalnim AI</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="stylesheet" href="assets/css/main.css?v=6" />
+		<style>
+			#header h1 a { color: inherit; border-bottom: 0; }
+			#header .sep { display: none; }
+			@media screen and (max-width: 980px) { #header .sep { display: inline; } }
+		</style>
+	</head>
+	<body class="is-preload">
+
+		<!-- Header -->
+			<header id="header">
+				<div class="inner">
+					<a href="index.html" class="image avatar"><img src="images/avatar.jpg" alt="Jon Tepeš" /></a>
+					<h1><strong><a href="index.html">Jon Tepeš</a></strong></h1><hr style="margin-top: 0.1em;margin-bottom: 0.1em;">
+					<h3>Prototipiranje<span class="sep"> · </span><br />Vgrajeni sistemi<span class="sep"> · </span><br />Tiskana vezja<span class="sep"> · </span><br />Robotika</h3><hr style="margin-top: 0.1em;margin-bottom: 0.1em;">
+					<p>Magistrski študent<br />FOV, Univerza v Mariboru<br />Ljubljana</p>
+					<p><a href="projekt-telefon-en.html">English</a></p>
+				</div>
+			</header>
+
+		<!-- Main -->
+			<div id="main">
+					<section>
+						<header class="major">
+							<h2>Vrtljivi telefon z lokalnim AI</h2>
+						</header>
+
+						<ul class="actions">
+							<li><a href="index.html" class="button small icon solid fa-arrow-left">Nazaj na projekte</a></li>
+						</ul>
+
+						<p>Predelan star vrtljivi telefon Iskra ATA 12, ki omogoča pogovor z lokalnim jezikovnim modelom brez internetne povezave. Z dvigom slušalke in vrtenjem številčnice uporabnik izbere enega od desetih načinov pogovora, vse skupaj pa teče na plošči Arduino UNO Q.</p>
+
+						<h3>Kako deluje</h3>
+						<ul>
+							<li><strong>Strojna oprema:</strong> originalna številčnica, stikalo vilic ter mikrofon in zvočnik v slušalki so povezani na Arduino UNO Q. Zraven je lasersko izrezana ploščica za roko s senzorjem pulza, senzorjem prevodnosti kože (GSR) in LED-diodami.</li>
+							<li><strong>Lokalni pogovor:</strong> zaznava govora, pretvorba govora v besedilo (Whisper), jezikovni model (Qwen 2.5 0,5B v llama.cpp) in sinteza govora (Piper) tečejo neposredno na plošči brez interneta.</li>
+							<li><strong>Delovanje:</strong> vsaka številka na številčnici izbere drugačen način odgovorov, meritve pulza in GSR pa dodatno vplivajo na odziv. Programska oprema je bila napisana s pomočjo AI orodij.</li>
+						</ul>
+
+						<h3>O projektu</h3>
+						<p>Projekt je nastal v dveh dneh v petčlanski ekipi na RogKreatonu 2026 v Centru Rog. Skupaj smo zasnovali delovanje, stojnico in vizualni del, jaz pa sem se ukvarjal predvsem s samo predelavo in delovanjem telefona.</p>
+
+						<h3>Galerija</h3>
+						<div class="box alt projekt-galerija">
+							<div class="row gtr-50 gtr-uniform">
+								<div class="col-6"><a href="images/fulls/telefon/table.jpg" class="image fit"><img src="images/fulls/telefon/table.jpg" alt="Telefon in lasersko rezana ploščica za roko na razstavi" loading="lazy" /></a></div>
+								<div class="col-6"><a href="images/fulls/telefon/booth.jpg" class="image fit"><img src="images/fulls/telefon/booth.jpg" alt="Stojnica na RogKreatonu" loading="lazy" /></a></div>
+								<div class="col-12"><a href="images/fulls/telefon/klic-diagram.svg" class="image fit"><img src="images/fulls/telefon/klic-diagram.svg" alt="Potek klica: od številčnice do odgovora v slušalki" loading="lazy" /></a></div>
+							</div>
+						</div>
+
+					</section>
+			</div>
+
+		<!-- Footer -->
+			<footer id="footer">
+				<div class="inner">
+					<ul class="icons">
+						<li><a href="https://github.com/JonTepes" target="_blank" class="icon brands fa-github"><span class="label">Github</span></a></li>
+						<li><a href="https://www.instructables.com/member/tootarU/" target="_blank" class="icon solid fa-wrench"><span class="label">Instructables</span></a></li>
+						<li><a href="mailto:jon@tepes.info" class="icon solid fa-envelope"><span class="label">Email</span></a></li>
+					</ul>
+					<ul class="copyright">
+						<li>&copy; Jon Tepeš</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
+					</ul>
+				</div>
+			</footer>
+
+		<!-- Scripts -->
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/jquery.poptrox.min.js"></script>
+			<script src="assets/js/browser.min.js"></script>
+			<script src="assets/js/breakpoints.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<script src="assets/js/main.js"></script>
+		<script>
+			(function($) {
+				$(function() {
+					$('.projekt-galerija').poptrox({
+						caption: function($a) { return $a.children('img').attr('alt'); },
+						overlayColor: '#2c2c2c',
+						overlayOpacity: 0.85,
+						popupCloserText: '',
+						popupLoaderText: '',
+						selector: 'a.image',
+						usePopupCaption: true,
+						usePopupDefaultStyling: false,
+						usePopupEasyClose: false,
+						usePopupNav: true,
+						windowMargin: 50
+					});
+				});
+			})(jQuery);
+		</script>
+
+	</body>
+</html>

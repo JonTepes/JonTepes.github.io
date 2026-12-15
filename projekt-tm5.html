@@ -6,7 +6,7 @@
 -->
 <html lang="sl">
 	<head>
-		<title>Jon Tepeš - Daljinsko vodenje kobota TM5-900</title>
+		<title>Jon Tepeš - Daljinsko vodenje industrijskega robota</title>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="stylesheet" href="assets/css/main.css?v=6" />
@@ -33,35 +33,36 @@
 			<div id="main">
 					<section>
 						<header class="major">
-							<h2>Daljinsko vodenje industrijskega kobota TM5-900 (magistrsko delo, v teku)</h2>
+							<h2>Daljinsko vodenje industrijskega robota</h2>
 						</header>
 
 						<ul class="actions">
 							<li><a href="index.html" class="button small icon solid fa-arrow-left">Nazaj na projekte</a></li>
 						</ul>
 
-						<p>V okviru magistrskega dela na FOV UM vzpostavljam sistem za varno daljinsko vodenje laboratorijskega kolaborativnega robota <strong>Techman TM5-900</strong> s prijemalom <strong>Schunk EGH-80</strong>. Celotno osnovo sem najprej preizkusil doma na digitalnem dvojčku v ROS 2, decembra 2026 pa sem sistem povezal in uspešno zagnal na realnem robotu v laboratoriju.</p>
+						<p>Projekt nastaja v okviru magistrskega dela na FOV UM. Cilj je varno daljinsko vodenje laboratorijskega robota Techman TM5-900 s prijemalom Schunk EGH-80 prek spletnega vmesnika, pri čemer testiranje doma poteka na digitalnem dvojčku v ROS 2.</p>
 
-						<h3>Digitalni dvojček v simulaciji</h3>
+						<h3>Digitalni dvojček</h3>
 						<video controls autoplay loop muted playsinline poster="images/fulls/tm5-teleop/twin.jpg" style="width: 100%; border-radius: 0.35em; display: block; margin-bottom: 0.6em;">
 							<source src="images/fulls/tm5-teleop/twin.mp4" type="video/mp4" />
 						</video>
-						<p style="font-size: 0.9em; color: #888; margin-bottom: 2em;">3D prikaz simulirane roke TM5-900 v RViz: zelena škatla predstavlja omejitev delovnega prostora, osi na koncu roke pa trenutni položaj orodja.</p>
+						<p style="font-size: 0.9em; color: #888; margin-bottom: 2em;">Simulirana roka TM5-900 v RViz z označeno mejo delovnega prostora.</p>
 
-						<h3>Kaj je zgrajeno in preizkušeno</h3>
+						<h3>Kako deluje</h3>
 						<ul>
-							<li><strong>Zagon na realnem robotu:</strong> vzpostavljena žična mreža do krmilnika TM5-900 (TMflow 1.82), nastavljena podatkovna tabela Ethernet Slave in projekt <code>Listen</code> za upravljanje gibanja ter prijemala Schunk. Daljinsko premikanje v vse smeri ter odpiranje in zapiranje prijemala prek spletne strani deluje na realni roki.</li>
-							<li><strong>Varnostno jedro:</strong> ločen varnostni sloj v ROS 2 omejuje hitrost in pospešek, mehko ustavi orodje na robu delovnega prostora in uporablja stikalo za mrtvega moža (<em>deadman</em>) – ob zaprtju zavihka ali prekinitvi povezave se robot takoj ustavi.</li>
-							<li><strong>Digitalni dvojček in spletni vmesnik:</strong> lokalni simulator omogoča varno testiranje doma brez dostopa do laboratorija. Spletni vmesnik deluje na računalniku in telefonu (WASD, igralna palica, gumb <em>drži za premik</em>, STOP ter prikaz položaja in zakasnitve).</li>
-							<li><strong>Ugotovitve in naslednji koraki:</strong> starejši krmilnik TMflow 1.82 ne podpira sprotnega hitrostnega vodenja, ampak ukaze <code>line_blend</code> in PVT, upravljanje prijemala pa za približno 3–4,6 s prekine gibalne ukaze. V nadaljevanju magistrskega dela bom dodal strojno merjenje zakasnitev, 3D-tiskane nosilce/dodatke in posnemovalno učenje na realnem robotu.</li>
-							<li><strong>Orodja in moja vloga:</strong> programsko opremo v ROS 2 in spletni vmesnik sem zgradil s pomočjo AI orodij; zasnovo sistema, omrežno in krmilniško nastavitev robota ter testiranje v laboratoriju sem opravil sam.</li>
+							<li><strong>Robot in mreža:</strong> povezava do krmilnika TM5-900 (TMflow 1.82) prek Ethernet Slave in projekta Listen v laboratoriju. Prek spletnega vmesnika delujejo premiki roke v vse smeri ter odpiranje in zapiranje prijemala.</li>
+							<li><strong>Varnost in vmesnik:</strong> varnostni sloj v ROS 2 omejuje hitrost, pospešek in delovni prostor ter uporablja gumb za držanje med premikom – če se zavihek zapre ali povezava prekine, se robot ustavi.</li>
+							<li><strong>Programska oprema:</strong> kodo v ROS 2 in spletni vmesnik sem napisal s pomočjo AI orodij; sam sem zasnoval sistem, nastavil robota in mrežo ter izvedel teste v laboratoriju.</li>
 						</ul>
+
+						<h3>Status</h3>
+						<p>Projekt je v teku. Zagon in osnovno daljinsko vodenje na realnem robotu delujeta; v nadaljevanju sledijo merjenje zakasnitev, 3D tiskani dodatki in posnemovalno učenje.</p>
 
 						<h3>Galerija</h3>
 						<div class="box alt projekt-galerija">
 							<div class="row gtr-50 gtr-uniform">
-								<div class="col-12"><a href="images/fulls/tm5-teleop/robot.jpg" class="image fit"><img src="images/fulls/tm5-teleop/robot.jpg" alt="Industrijski kolaborativni robot Techman TM5-900 s prijemalom Schunk v laboratoriju" loading="lazy" /></a></div>
-								<div class="col-6"><a href="images/fulls/tm5-teleop/twin.jpg" class="image fit"><img src="images/fulls/tm5-teleop/twin.jpg" alt="Digitalni dvojček v RViz z omejitvijo delovnega prostora" loading="lazy" /></a></div>
+								<div class="col-12"><a href="images/fulls/tm5-teleop/robot.jpg" class="image fit"><img src="images/fulls/tm5-teleop/robot.jpg" alt="Robot Techman TM5-900 s prijemalom Schunk v laboratoriju" loading="lazy" /></a></div>
+								<div class="col-6"><a href="images/fulls/tm5-teleop/twin.jpg" class="image fit"><img src="images/fulls/tm5-teleop/twin.jpg" alt="Digitalni dvojček v RViz z mejo delovnega prostora" loading="lazy" /></a></div>
 								<div class="col-6"><a href="images/fulls/tm5-teleop/web-ui.png" class="image fit"><img src="images/fulls/tm5-teleop/web-ui.png" alt="Spletni vmesnik za daljinsko vodenje robota" loading="lazy" /></a></div>
 							</div>
 						</div>
